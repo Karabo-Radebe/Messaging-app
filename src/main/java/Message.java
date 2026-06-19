@@ -54,4 +54,23 @@ public class Message {
                 + "\nRecipient: " + recipient
                 + "\nMessage: " + messageText;
     }
+    public String getMessageID() {
+    return messageID;
+}
+
+public String getRecipient() {
+    return recipient;
+}
+
+public String getMessageText() {
+    return messageText;
+}
+
+public String getMessageHash() {
+    return createMessageHash();
+}
+
+public int getMessageNumber() {
+    return messageNumber;
+}   
 }

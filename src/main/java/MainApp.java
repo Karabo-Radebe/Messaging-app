@@ -1,4 +1,4 @@
-/*
+      /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
@@ -18,8 +18,7 @@ public class MainApp {
         Login login = new Login();
 
         // ================= REGISTRATION =================
-
-        System.out.print("Enter username: ");
+             System.out.print("Enter username: ");
         String username = input.nextLine();
 
         System.out.print("Enter password: ");
@@ -47,9 +46,26 @@ public class MainApp {
 
         // ================= PART 2 =================
 
-        if (loginStatus) {
+                if (loginStatus) {
 
             Message[] messages = new Message[10];
+
+            MessageManager manager = new MessageManager();
+            manager.addStoredMessage(
+                new Message(
+                    1,
+                    "+27838884567",
+                    "Where are you? You are late! I have asked you to be on time."
+                )
+            );
+
+            manager.addStoredMessage(
+                new Message(
+                    2,
+                    "+27831984567",
+                    "Ok, I am leaving without you."
+                )
+            );
 
             int messageCount = 0;
 
@@ -62,7 +78,8 @@ public class MainApp {
                 System.out.println("2. Show Messages");
                 System.out.println("3. Delete Message");
                 System.out.println("4. Search Message");
-                System.out.println("5. Quit");
+                System.out.println("5. Stored Message Menu");
+                System.out.println("6. Quit");
 
                 System.out.print("Choose option: ");
 
@@ -84,6 +101,8 @@ public class MainApp {
                     if (msg.checkMessageLength()) {
 
                         messages[messageCount] = msg;
+
+                        manager.addSentMessage(msg);
 
                         messageCount++;
 
@@ -160,8 +179,79 @@ public class MainApp {
                         System.out.println("Message not found.");
                     }
                 }
+                
+                        // STORED MESSAGE MENU
+        else if (option == 5) {
 
-            } while (option != 5);
+            int storedOption;
+
+            do {
+
+                System.out.println("\n===== STORED MESSAGE MENU =====");
+
+                System.out.println("1. Display Stored Messages");
+                System.out.println("2. Display Longest Message");
+                System.out.println("3. Search By Message ID");
+                System.out.println("4. Search By Recipient");
+                System.out.println("5. Delete By Hash");
+                System.out.println("6. Display Report");
+                System.out.println("7. Back");
+
+                System.out.print("Choose option: ");
+
+                storedOption = input.nextInt();
+                input.nextLine();
+
+                if (storedOption == 1) {
+                    manager.displayStoredMessages();
+                }
+
+                else if (storedOption == 2) {
+                    System.out.println(manager.longestStoredMessage());
+                }
+
+                else if (storedOption == 3) {
+
+                    System.out.print("Enter Message ID: ");
+                    String id = input.nextLine();
+
+                    Message result = manager.searchByID(id);
+
+                    if (result != null) {
+                        System.out.println(result.printMessage());
+                    } else {
+                        System.out.println("Message not found.");
+                    }
+                }
+
+                else if (storedOption == 4) {
+
+                    System.out.print("Enter recipient: ");
+                    String recipient = input.nextLine();
+
+                    manager.searchByRecipient(recipient);
+                }
+
+                else if (storedOption == 5) {
+
+                    System.out.print("Enter hash: ");
+                    String hash = input.nextLine();
+
+                    if (manager.deleteByHash(hash)) {
+                        System.out.println("Message deleted.");
+                    } else {
+                        System.out.println("Hash not found.");
+                    }
+                }
+
+                else if (storedOption == 6) {
+                    manager.displayReport();
+                }
+
+            } while (storedOption != 7);
+}
+
+            } while (option != 6);
 
             System.out.println("Goodbye!");
         }
